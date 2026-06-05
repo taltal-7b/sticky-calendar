@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# sticky-calendar
 
-## Getting Started
+付箋型カレンダーWebアプリの学習用プロジェクトです。
 
-First, run the development server:
+現時点では初期環境のみを構築しています。ログイン画面、カレンダー画面、DBスキーマなどのアプリケーション実装はまだ追加していません。
+
+## Stack
+
+- Next.js App Router
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+- Supabase Cloud
+- Recharts
+- dnd-kit
+- date-fns
+- Docker Compose
+
+## Local Setup
 
 ```bash
+npm install
+Copy-Item .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+ブラウザで `http://localhost:3000` を開きます。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Docker Setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+Copy-Item .env.example .env.local
+docker compose up --build
+```
 
-## Learn More
+Docker ComposeではNext.js開発サーバーのみを起動します。DBと認証はSupabase Cloudを使う想定です。
 
-To learn more about Next.js, take a look at the following resources:
+## Environment Variables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`.env.local` にSupabase Cloudの値を設定します。
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+```
 
-## Deploy on Vercel
+`SUPABASE_SERVICE_ROLE_KEY` はサーバー側専用です。ブラウザに公開されるコードでは使わないでください。
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## shadcn/ui
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+コンポーネントを追加する場合は、必要になったタイミングで追加します。
+
+```bash
+npx shadcn@latest add button
+```
+
+## Security Notes
+
+公開前に以下を整備する想定です。
+
+- Supabase Authによるログイン・ユーザー登録
+- Supabase Row Level Securityによるユーザー単位のデータ分離
+- ユーザー単位の公開範囲設定
+- HTTPS、WAF、DNS管理のためのCloudflare経由公開
+- 必要に応じたSupabase Auth MFA
+- 機密情報の環境変数管理
+- サーバー専用キーのクライアント混入防止
